@@ -120,3 +120,54 @@ cargo fmt
 cargo clippy
 cargo test
 ```
+
+## 9. Pre-commit (Auto Format + Lint Before Commit)
+
+From your project folder (`axum-lab1`), set up `pre-commit`:
+
+``` bash
+# Install pre-commit (pick one)
+apt install pre-commit
+# or: pipx install pre-commit
+```
+
+Create `.pre-commit-config.yaml`:
+
+``` yaml
+repos:
+  - repo: local
+    hooks:
+      - id: rustfmt
+        name: rustfmt
+        entry: cargo fmt --all
+        language: system
+        pass_filenames: false
+      - id: clippy
+        name: clippy
+        entry: cargo clippy --all-targets --all-features -- -D warnings
+        language: system
+        pass_filenames: false
+```
+
+Install the git hook:
+
+``` bash
+pre-commit install
+```
+
+Run once on all files (recommended):
+
+``` bash
+pre-commit run --all-files
+```
+
+What this does:
+
+- `rustfmt`: auto-formats your Rust code before commit.
+- `clippy`: blocks commit if warnings are found (`-D warnings`).
+
+Bypass only when necessary:
+
+``` bash
+git commit -m "msg" --no-verify
+```
