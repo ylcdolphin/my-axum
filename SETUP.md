@@ -86,6 +86,12 @@ serde = { version = "1", features=["derive"] }
 serde_json = "1"
 ```
 
+- `axum`: Web framework for building HTTP APIs and routing.
+- `tokio` (`features = ["full"]`): Async runtime Axum runs on (networking, tasks, timers, etc.).
+- `tower`: Middleware/service abstractions used in Rust web stacks (layering, request handling patterns).
+- `serde` (`derive`): Serialization/deserialization framework, with derive macros for `Serialize`/`Deserialize`.
+- `serde_json`: JSON support built on top of Serde (parse/generate JSON payloads).
+
 Build:
 
 ``` bash
