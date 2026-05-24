@@ -7,7 +7,8 @@ use axum::{
 async fn main() {
 
     let app = Router::new()
-        .route("/", get(root));
+        .route("/", get(root))
+        .route("/health", get(health));
 
     let listener =
         tokio::net::TcpListener::bind(
@@ -16,13 +17,15 @@ async fn main() {
         .await
         .unwrap();
 
-    println!("Server started");
-
     axum::serve(listener, app)
         .await
         .unwrap();
 }
 
 async fn root() -> &'static str {
-    "Hello Axum"
+    "Hello"
+}
+
+async fn health() -> &'static str {
+    "OK"
 }
